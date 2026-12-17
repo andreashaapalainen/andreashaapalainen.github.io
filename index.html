@@ -139,6 +139,56 @@ h2 { font-size: 20px; line-height: 1.35; font-weight: 600; margin: 0; letter-spa
   .graph svg { position: absolute; right: 0; top: 50%; transform: translateY(-52%); mask-image: linear-gradient(to right, transparent, #000 22%, #000 96%, transparent); }
   .graph figcaption { bottom: 0; right: 2px; background: var(--bg); padding: 2px 5px; }
 }
+
+/* Automatic paper numbering */
+.writing-list {
+    counter-reset: paper;
+    list-style: none;
+    padding-left: 0;
+}
+
+.writing-list li {
+    counter-increment: paper;
+    position: relative;
+    padding: 24px 0 24px 48px;
+    border-top: 1px solid var(--line);
+}
+
+.writing-list li::before {
+    content: counter(paper, decimal-leading-zero) ".";
+    position: absolute;
+    left: 0;
+    top: 24px;
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.writing-list li > a {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 6px 0 10px;
+    text-decoration: none;
+}
+
+.writing-list li > a:hover {
+    text-decoration: underline;
+}
+
+.writing-list li p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.writing-list li small {
+    display: block;
+    font-size: 12px;
+    font-family: monospace;
+    color: var(--muted);
+}
 </style>
 </head>
 <body>
@@ -307,7 +357,7 @@ h2 { font-size: 20px; line-height: 1.35; font-weight: 600; margin: 0; letter-spa
       <div class="section-heading"><h2>Notes &amp; writing</h2></div>
       <div class="section-body about-copy">
         <p>I plan to use this space for mathematical notes, expository writing, and occasional essays on topics I find interesting.</p>
-        <ul class="writing-list" aria-label="Published writing">
+        <ol class="writing-list" aria-label="Published writing">
           <li>
             <a href="three-longest-paths.pdf"
                target="_blank" rel="noopener">
@@ -318,7 +368,7 @@ h2 { font-size: 20px; line-height: 1.35; font-weight: 600; margin: 0; letter-spa
             </p>
               I am currently (Dec 2026) working on a more digestible proof of some of the key results from this paper (and towards a digestible resolution of the 3 Longest Paths Problem).
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
